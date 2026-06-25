@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>150 Pulse — Research Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #3A6A48;
+    --teal-mid: #5a8a68;
+    --teal-light: #e8f0eb;
+    --teal-border: rgba(58,106,72,0.2);
+    --bg: #F8F6F1;
+    --surface: #ffffff;
+    --text: #1C1710;
+    --text2: #6B6B66;
+    --text3: #a0a09a;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(248,246,241,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border2);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--teal);
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── COVER ── */
+  .cover {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    border-bottom: 0.5px solid var(--border2);
+  }
+
+  .cover-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .cover-desc {
+    font-size: 16px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+  }
+
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 3rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border2);
+  }
+
+  .meta-item { padding: 8px 0; }
+  .meta-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .meta-value {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .status-pill {
+    display: inline-block;
+    background: #fff8e6;
+    border: 0.5px solid #e0c060;
+    color: #8a6a10;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 4rem 0 0;
+  }
+
+  .section-number {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 0.5px solid var(--border2);
+    margin-top: 4rem;
+  }
+
+  /* ── PROSE ── */
+  .prose { color: var(--text2); margin-bottom: 1.25rem; }
+  .prose strong { color: var(--text); font-weight: 500; }
+
+  .pull-quote {
+    border-left: 3px solid var(--teal);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: var(--teal-light);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--teal);
+    line-height: 1.55;
+  }
+
+  /* ── TRACK CARDS ── */
+  .track-card {
+    border: 0.5px solid var(--border2);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+  }
+
+  .track-header {
+    background: var(--teal);
+    padding: 14px 20px;
+  }
+
+  .track-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.01em;
+  }
+
+  .track-body {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+  }
+
+  .track-row {
+    display: contents;
+  }
+
+  .track-row .t-label {
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #fafaf8;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .track-row .t-value {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text2);
+    border-top: 0.5px solid var(--border);
+    line-height: 1.6;
+  }
+
+  .track-row .t-value.n {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .track-outcomes { list-style: none; }
+  .track-outcomes li {
+    font-size: 13px;
+    color: var(--text2);
+    padding: 4px 0;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .track-outcomes li::before {
+    content: "→";
+    color: var(--teal);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ── SUMMARY TABLE ── */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    font-size: 13px;
+  }
+
+  .summary-table th {
+    background: var(--teal);
+    color: #fff;
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  .summary-table td {
+    padding: 10px 16px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text2);
+  }
+
+  .summary-table tr:nth-child(even) td { background: #fafaf8; }
+  .summary-table tr:last-child td {
+    background: var(--teal-light);
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .summary-table .n-val { font-weight: 600; color: var(--teal); }
+
+  /* ── DELIVERABLES ── */
+  .deliverable {
+    border: 0.5px solid var(--border2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    background: var(--surface);
+  }
+
+  .deliverable-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .deliverable h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .deliverable p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+
+  .deliverable ul {
+    list-style: none;
+    margin-top: 0.75rem;
+  }
+
+  .deliverable ul li {
+    font-size: 13px;
+    color: var(--text2);
+    padding: 4px 0;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .deliverable ul li::before {
+    content: "—";
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* ── BONUS DELIVERABLE ── */
+  .bonus-card {
+    border: 1.5px solid var(--teal);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    background: var(--surface);
+  }
+
+  .bonus-header {
+    background: var(--teal-light);
+    padding: 14px 20px;
+    border-bottom: 0.5px solid var(--teal-border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bonus-tag {
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--teal);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .bonus-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .bonus-body { padding: 1.5rem; }
+  .bonus-body p { font-size: 14px; color: var(--text2); margin-bottom: 1.5rem; line-height: 1.65; }
+
+  /* ── JTBD TABLE ── */
+  .jtbd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .jtbd-table th {
+    background: var(--teal);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  .jtbd-table td {
+    padding: 12px 14px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .jtbd-table tr:nth-child(even) td { background: #fafaf8; }
+  .jtbd-table .job-col { font-weight: 600; color: var(--text); width: 28%; }
+  .jtbd-table .signal-col { color: var(--text2); width: 40%; }
+  .jtbd-table .impl-col { color: var(--text); width: 32%; }
+
+  /* ── NOTE BOX ── */
+  .note-box {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin-top: 2rem;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+
+  .note-box strong { color: var(--teal); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border2);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .track-body { grid-template-columns: 100px 1fr; }
+    .nav-links { display: none; }
+    .cover { padding: 3rem 1.25rem 2.5rem; }
+    .main { padding: 0 1.25rem 4rem; }
+    .jtbd-table th:nth-child(2), .jtbd-table td:nth-child(2) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">150 Pulse</span>
+  <ul class="nav-links">
+    <li><a href="#context">Context</a></li>
+    <li><a href="#distribution">Distribution</a></li>
+    <li><a href="#deliverables">Deliverables</a></li>
+  </ul>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-eyebrow">150 by YouLabs · Research Brief</div>
+  <h1 class="cover-title">Content Survey —<br><em>Research Brief</em></h1>
+  <p class="cover-desc">A structured approach to understanding how health-conscious HNIs receive, process, and respond to health information during the onboarding sequence.</p>
+  <div class="cover-meta">
+    <div class="meta-item">
+      <div class="meta-label">Status</div>
+      <div class="meta-value"><span class="status-pill">Draft</span></div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Survey link</div>
+      <div class="meta-value"><a href="https://onboarding-9kyi.vercel.app" target="_blank" style="color:var(--teal);text-decoration:none">onboarding-9kyi.vercel.app ↗</a></div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Doc Owner</div>
+      <div class="meta-value">Shilpa B</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SECTION 1 -->
+  <div class="section" id="context">
+    <div class="section-number">Section 1</div>
+    <h2 class="section-title">Context & Research Goal</h2>
+    <p class="prose">The 21 days between a member's sign-up and their final health report are an opportunity to build trust, deepen health literacy, and sustain engagement — so that the reveal lands with meaning. Meaningful conversations during this window are how we serve our members well.</p>
+    <p class="prose">The central research question is:</p>
+    <div class="pull-quote">
+      <p>"How do health-conscious HNIs want to receive health information — and how can 150 design its content system to meet that need?"</p>
+    </div>
+    <p class="prose">This survey tests two things in parallel: individual communication preferences (Part 1) and reactions to actual 150 content (Part 2). Together they provide the data needed to shape the voice, cadence, format, and depth of the full onboarding sequence.</p>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 2 -->
+  <div class="section" id="distribution">
+    <div class="section-number">Section 2</div>
+    <h2 class="section-title">Distribution Strategy</h2>
+    <p class="prose" style="margin-bottom:2rem">Data quality is determined by who responds. The survey is structured around three distribution tracks, each with a distinct audience profile and purpose.</p>
+
+    <!-- Track 1 -->
+    <div class="track-card">
+      <div class="track-header">
+        <h3>Track 1 — Primary &nbsp;·&nbsp; HNI Sign-up Candidates & Prospective Members</h3>
+      </div>
+      <div class="track-body">
+        <div class="track-row">
+          <div class="t-label">Audience</div>
+          <div class="t-value">Individuals who have signed up or expressed interest in the 150 programme. Real audience, real context, no insider knowledge of the product.</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Target n</div>
+          <div class="t-value n">Phased — 5–10 now, 30–40 over time</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Rationale</div>
+          <div class="t-value">This track runs in phases as the pipeline grows. Phase 1 (now): 5–10 responses give early directional signal. Phase 2: 20–30 confirm patterns. Phase 3: 30–40 enable stable segmentation. Build understanding iteratively — don't wait to hit a number.</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Outcomes</div>
+          <div class="t-value">
+            <ul class="track-outcomes">
+              <li>Highest fidelity read on communication preferences</li>
+              <li>Direct input to onboarding content personalisation</li>
+              <li>Clean, uncontaminated reactions to Part 2 message content</li>
+              <li>Baseline for all subsequent data interpretation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Track 2 -->
+    <div class="track-card">
+      <div class="track-header">
+        <h3>Track 2 — Secondary &nbsp;·&nbsp; LinkedIn & HNI Networks</h3>
+      </div>
+      <div class="track-body">
+        <div class="track-row">
+          <div class="t-label">Audience</div>
+          <div class="t-value">Health-conscious professionals reached via LinkedIn or relevant HNI communities. Matched profile, no product familiarity.</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Target n</div>
+          <div class="t-value n">20–25 respondents</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Rationale</div>
+          <div class="t-value">Broadens the sample beyond the immediate 150 pipeline.</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Outcomes</div>
+          <div class="t-value">
+            <ul class="track-outcomes">
+              <li>Profile validation — confirms Track 1 patterns hold across a wider HNI audience</li>
+              <li>Reduces selection bias from sign-up pipeline</li>
+              <li>Useful for content tone and format benchmarking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Track 3 -->
+    <div class="track-card">
+      <div class="track-header">
+        <h3>Track 3 — Tertiary &nbsp;·&nbsp; Internal YouLabs (Part 1 only)</h3>
+      </div>
+      <div class="track-body">
+        <div class="track-row">
+          <div class="t-label">Audience</div>
+          <div class="t-value">Internal YouLabs team members. Part 1 only. Too close to the product to give clean signal on message reactions.</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Target n</div>
+          <div class="t-value n">~20 respondents</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Rationale</div>
+          <div class="t-value">Directional data only. Exclude from Part 2 analysis.</div>
+        </div>
+        <div class="track-row">
+          <div class="t-label">Outcomes</div>
+          <div class="t-value">
+            <ul class="track-outcomes">
+              <li>Useful for internal alignment and team calibration</li>
+              <li>Treat as directional only — do not weight in content or UX decisions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary table -->
+    <table class="summary-table">
+      <thead>
+        <tr><th>Track</th><th>Parts</th><th>Target n</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Track 1 — Sign-up candidates</td><td>Part 1 + Part 2</td><td class="n-val">Phased</td></tr>
+        <tr><td>Track 2 — LinkedIn / HNI networks</td><td>Part 1 + Part 2</td><td class="n-val">20–25</td></tr>
+        <tr><td>Track 3 — Internal YouLabs</td><td>Part 1 only</td><td class="n-val" style="color:var(--text2)">~20</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td>Grows with pipeline</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- SECTION 3 -->
+  <div class="section" id="deliverables">
+    <div class="section-number">Section 3</div>
+    <h2 class="section-title">Strategic Deliverables</h2>
+    <p class="prose" style="margin-bottom:2rem">The combined outputs of Part 1 and Part 2, analysed across distribution tracks, yield four strategic deliverables — plus a bonus fifth that connects findings to Jobs to Be Done.</p>
+
+    <div class="deliverable">
+      <div class="deliverable-num">Deliverable 1</div>
+      <h3>Content Persona Framework</h3>
+      <p>Combining Part 1 clusters with Part 2 reactions produces 2–3 member personas that become the design foundation for the full onboarding sequence.</p>
+      <ul>
+        <li>The Anxious Optimiser — wants reassurance, not data</li>
+        <li>The Data Maximalist — wants depth, frequency, precision</li>
+        <li>The Trust-First Member — wants warmth and relationship before information</li>
+      </ul>
+    </div>
+
+    <div class="deliverable">
+      <div class="deliverable-num">Deliverable 2</div>
+      <h3>Pillar Prioritisation</h3>
+      <p>Which of the three content pillars — Trust, Educate, Engage — should lead, and for which member profile? The survey directly answers this by showing what members respond to, not what they say they want in the abstract.</p>
+    </div>
+
+    <div class="deliverable">
+      <div class="deliverable-num">Deliverable 3</div>
+      <h3>Cadence & Format Decisions</h3>
+      <p>Frequency preference data from Part 1 combined with message reaction data from Part 2 gives a defensible basis for the WhatsApp cadence design: how many messages, at what intervals, in which format.</p>
+    </div>
+
+    <div class="deliverable">
+      <div class="deliverable-num">Deliverable 4</div>
+      <h3>Intermittent Reveal — Design Decision</h3>
+      <p>The data reveal message tests a specific interaction design. The outcome is a clear recommendation: build it as designed, modify it, or remove it. This is the most consequential single finding from the survey.</p>
+    </div>
+
+    <!-- Bonus -->
+    <div class="deliverable">
+      <div class="deliverable-num">Deliverable 5 (Bonus)</div>
+      <h3>Jobs to Be Done</h3>
+      <p>The segmentation data maps directly onto JTBD framing. Each member's survey responses signal a primary job — what they are hiring 150 to do for them during the 21-day wait. This becomes the foundation for personalised onboarding.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  150 by YouLabs &nbsp;·&nbsp; Content Survey Research Brief &nbsp;·&nbsp; Confidential
+</footer>
+
+</body>
+</html>
